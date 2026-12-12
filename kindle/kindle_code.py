@@ -11,8 +11,8 @@ CFG_URL = f"{BASE_URL}/kindle_config.json"
 RAW_IMG = "/tmp/raw_screen.png"
 FINAL_IMG = "/tmp/screen.png"
 
- # 1min: 60 (only in debug mode, consumes too much battery otherwise)
- # 15min: 900, 20min: 1200, 30min: 1800, 1h: 3600
+# 1min: 60 (only in debug mode, consumes too much battery otherwise)
+# 15min: 900, 20min: 1200, 30min: 1800, 1h: 3600
 REFRESH_SECONDS = 60
 
 ctx = ssl._create_unverified_context()
@@ -48,7 +48,7 @@ while True:
 
     try:
         # Append timestamp to bypass CDN caching
-        req_url = f"{URL}?t={int(time.time())}"
+        req_url = f"{IMG_URL}?t={int(time.time())}"
         with urllib.request.urlopen(req_url, context=ctx, timeout=15) as resp:
             data = resp.read()
 

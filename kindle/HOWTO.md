@@ -7,18 +7,19 @@ Start Python script in background
 ```
 (python3 /mnt/us/kindle_code.py >/tmp/kindle_code.log 2>&1 </dev/null &)
 ```
-Check if script is running
+Check if script is running (first number outputted is the PID)
 ```
 ps aux | grep python3
+```
+Stop the script
+```
+kill <PID>
 ```
 Read logs
 ```
 cat /tmp/kindle_code.log
 ```
-Stop the script
-```
-killall python3
-```
+
 Exit SSH
 ```
 exit
